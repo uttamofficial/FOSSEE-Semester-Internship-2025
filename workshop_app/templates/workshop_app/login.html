@@ -1,0 +1,245 @@
+{% extends 'workshop_app/base.html' %}
+{% load static %}
+
+{% block title %}
+    Login - FOSSEE Workshops
+{% endblock %}
+
+{% block content %}
+<div class="container center-screen">
+    <div class="row justify-content-center align-items-center w-100">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+            <!-- Login Header (minimal) -->
+            <div class="text-center mb-4">
+                <h2 class="mb-2" style="font-family: var(--font-display); font-weight: 700;">
+                    Sign in
+                </h2>
+                <p class="text-muted mb-0">Use your account to continue</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form-futuristic form-compact">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <!-- Error Messages -->
+                    {% if form.errors %}
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <div class="alert-futuristic alert-danger mb-4">
+                                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                    <strong>{{ error|escape }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                            <div class="alert-futuristic alert-danger mb-4">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <strong>{{ error|escape }}</strong>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Username Field -->
+                    <div class="form-group-futuristic mb-4">
+                        <input type="text" 
+                               class="form-control-futuristic {% if form.username.errors %}border-danger{% endif %}" 
+                               id="id_username" 
+                               name="username" 
+                               value="{{ form.username.value|default:'' }}"
+                               placeholder=" "
+                               required
+                               autofocus>
+                        <label for="id_username" class="form-label-futuristic">
+                            <i class="bi bi-person me-1"></i>Username
+                        </label>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group-futuristic mb-4">
+                        <input type="password" 
+                               class="form-control-futuristic {% if form.password.errors %}border-danger{% endif %}" 
+                               id="id_password" 
+                               name="password" 
+                               placeholder=" "
+                               required>
+                        <label for="id_password" class="form-label-futuristic">
+                            <i class="bi bi-lock me-1"></i>Password
+                        </label>
+                        <button type="button" class="password-toggle" onclick="toggleLoginPassword()">
+                            <i class="bi bi-eye-fill" id="loginToggleIcon"></i>
+                        </button>
+                    </div>
+
+                    <!-- Login Button -->
+                    <div class="text-center mb-3">
+                        <button type="submit" class="btn btn-futuristic w-100 py-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Minimal links (centered) -->
+                <div class="d-flex justify-content-center align-items-center gap-3 mt-2">
+                    <a href="{% url 'password_reset' %}" class="link-secondary small">Forgot password?</a>
+                    <span class="text-muted">•</span>
+                    <a href="{% url 'workshop_app:register' %}" class="link-secondary small">Create account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="login-loading" class="loading-overlay" style="display: none;">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+    <p class="mt-3" style="color: var(--text-primary);">Authenticating...</p>
+    </div>
+</div>
+
+<style>
+/* Login page specific styling */
+.container.center-screen {
+    padding-top: 80px;
+    min-height: calc(84vh - 80px);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.password-toggle:hover {
+    color: var(--primary-blue);
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.trust-indicator {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(0, 0, 0, 0.03);
+    transition: all 0.2s ease;
+}
+
+.trust-indicator:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 0, 0, 0.08);
+    border-top: 3px solid var(--primary-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Alerts (errors) for light background */
+.alert-futuristic.alert-danger {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 576px) {
+    .form-futuristic {
+        margin: 1rem;
+    }
+    
+    .trust-indicator {
+        padding: 0.5rem;
+    }
+    
+    .trust-indicator small {
+        font-size: 0.7rem;
+    }
+}
+</style>
+
+<script>
+function toggleLoginPassword() {
+    const passwordField = document.getElementById('id_password');
+    const toggleIcon = document.getElementById('loginToggleIcon');
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.className = 'bi bi-eye-slash-fill';
+    } else {
+        passwordField.type = 'password';
+        toggleIcon.className = 'bi bi-eye-fill';
+    }
+}
+
+// Enhanced form interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Float labels on focus/blur
+    document.querySelectorAll('.form-control-futuristic').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+        
+        // Check if input has value on load
+        if (input.value) {
+            input.parentElement.classList.add('focused');
+        }
+    });
+    
+    // Form submission with loading
+    const form = document.querySelector('form');
+    const loadingOverlay = document.getElementById('login-loading');
+    
+    form.addEventListener('submit', function(e) {
+        if (this.checkValidity()) {
+            loadingOverlay.style.display = 'flex';
+            const btn = this.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('disabled');
+            }
+        }
+    });
+    
+    // Entrance animations removed for minimal UI
+});
+</script>
+{% endblock %}

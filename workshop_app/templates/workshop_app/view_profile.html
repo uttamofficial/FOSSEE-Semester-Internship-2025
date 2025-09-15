@@ -1,0 +1,752 @@
+{% extends 'workshop_app/base.html' %}
+{% load static %}
+
+{% block title %} Profile {% endblock %}
+
+{% block extra-dependencies %}
+<link rel="stylesheet" href="{% static 'workshop_app/css/enhanced-ui.css' %}">
+{% endblock %}
+
+{% csrf_token %}
+{% block content %}
+    <!-- Profile Hero Section -->
+    <div class="profile-hero-section">
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content text-center">
+                <div class="profile-avatar floating-element">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <h1 class="hero-title text-gradient">Your Profile</h1>
+                <p class="hero-subtitle">Manage your information and workshop details</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        {% if Workshops %}
+            <!-- Profile Information Card -->
+            <div class="profile-section mb-5">
+                <div class="section-header mb-4">
+                    <h2 class="section-title">
+                        <i class="bi bi-person-circle me-2"></i>
+                        Personal Information
+                    </h2>
+                    <a href="{% url 'workshop_app:edit_profile' %}" class="btn btn-outline-primary enhanced-edit-btn">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Edit Profile
+                    </a>
+                </div>
+                
+                <div class="profile-info-grid">
+                    <div class="info-card glass-panel">
+                        <div class="info-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Full Name</label>
+                            <div class="info-value">{{ coordinator_profile.user.first_name }} {{ coordinator_profile.user.last_name }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card glass-panel">
+                        <div class="info-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Email</label>
+                            <div class="info-value">{{ coordinator_profile.user.email }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card glass-panel">
+                        <div class="info-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Institute</label>
+                            <div class="info-value">{{ coordinator_profile.user.profile.institute }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card glass-panel">
+                        <div class="info-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Phone Number</label>
+                            <div class="info-value">{{ coordinator_profile.user.profile.phone_number }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card glass-panel">
+                        <div class="info-icon">
+                            <i class="bi bi-diagram-3"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Department</label>
+                            <div class="info-value">{{ coordinator_profile.user.profile.department }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card glass-panel">
+                        <div class="info-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Location</label>
+                            <div class="info-value">{{ coordinator_profile.user.profile.location }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card glass-panel">
+                        <div class="info-icon">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Position</label>
+                            <div class="info-value">{{ coordinator_profile.user.profile.position }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workshop Details Section -->
+            <div class="workshops-section">
+                <div class="section-header mb-4">
+                    <h2 class="section-title">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        Your Workshops
+                    </h2>
+                    <div class="workshop-stats-summary">
+                        <span class="stat-badge">
+                            <i class="bi bi-list-check"></i>
+                            {{ Workshops|length }} Total
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="workshops-grid">
+                    {% for workshop in Workshops %}
+                        <div class="workshop-item glass-panel floating-element">
+                            <div class="workshop-header">
+                                <div class="workshop-type-badge">
+                                    <i class="bi bi-gear-fill"></i>
+                                    <span>{{ workshop.workshop_type }}</span>
+                                </div>
+                                <div class="workshop-status">
+                                    {% if workshop.instructor %}
+                                        <span class="status-badge confirmed">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                            Confirmed
+                                        </span>
+                                    {% else %}
+                                        <span class="status-badge pending">
+                                            <i class="bi bi-clock-fill"></i>
+                                            Pending
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="workshop-content">
+                                <div class="workshop-detail">
+                                    <div class="detail-icon">
+                                        <i class="bi bi-person-workspace"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <label class="detail-label">Instructor</label>
+                                        <div class="detail-value">
+                                            {% if workshop.instructor %}
+                                                {{ workshop.instructor }}
+                                            {% else %}
+                                                <span class="text-muted">To be assigned</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="workshop-detail">
+                                    <div class="detail-icon">
+                                        <i class="bi bi-calendar-date"></i>
+                                    </div>
+                                    <div class="detail-content">
+                                        <label class="detail-label">Date</label>
+                                        <div class="detail-value">{{ workshop.date }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="workshop-actions">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye me-1"></i>
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <!-- Profile Setup Form -->
+            <div class="profile-setup-section">
+                <div class="setup-card glass-panel">
+                    <div class="setup-header text-center mb-4">
+                        <div class="setup-icon">
+                            <i class="bi bi-person-gear"></i>
+                        </div>
+                        <h2 class="setup-title text-gradient">Complete Your Profile</h2>
+                        <p class="setup-subtitle">Please fill in your details to get started</p>
+                    </div>
+                    
+                    <form action="" method="post" class="profile-setup-form">
+                        {% csrf_token %}
+                        {% if form.errors %}
+                            <div class="error-container">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <div class="alert alert-danger enhanced-alert slide-in" role="alert">
+                                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                            <strong>{{field.label}} : {{ error|escape }}</strong>
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                        </div>
+                                    {% endfor %}
+                                {% endfor %}
+                                {% for error in form.non_field_errors %}
+                                    <div class="alert alert-danger enhanced-alert slide-in" role="alert">
+                                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                        <strong>{{ error|escape }}</strong>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        
+                        <div class="form-grid">
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-award-fill"></i>
+                                </div>
+                                {{ form.title }}
+                                <label class="floating-label">Title</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                {{ form.first_name }}
+                                <label class="floating-label">First Name</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                {{ form.last_name }}
+                                <label class="floating-label">Last Name</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-telephone-fill"></i>
+                                </div>
+                                {{ form.phone_number }}
+                                <label class="floating-label">Phone Number</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                {{ form.institute }}
+                                <label class="floating-label">Institute</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-diagram-3-fill"></i>
+                                </div>
+                                {{ form.department }}
+                                <label class="floating-label">Department</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-award-fill"></i>
+                                </div>
+                                {{ form.position }}
+                                <label class="floating-label">Position</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+                                {{ form.location }}
+                                <label class="floating-label">Location</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                            
+                            <div class="enhanced-input-group">
+                                <div class="input-icon">
+                                    <i class="bi bi-map-fill"></i>
+                                </div>
+                                {{ form.state }}
+                                <label class="floating-label">State</label>
+                                <div class="input-highlight"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-success enhanced-update-btn" type="submit">
+                                <span class="btn-text">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Update Profile
+                                </span>
+                                <div class="btn-glow"></div>
+                            </button>
+                            <a href="{% url 'workshop_app:index' %}" class="btn btn-outline-secondary enhanced-cancel-btn">
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block extra-custom-scripts %}
+<script src="{% static 'workshop_app/js/enhanced-ui.js' %}"></script>
+<script>
+    // Enhanced Profile Page Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // Enhanced input field animations
+        const inputs = document.querySelectorAll('.enhanced-input-group input, .enhanced-input-group select');
+        
+        inputs.forEach(input => {
+            // Check if input has value on load
+            if (input.value) {
+                input.classList.add('has-value');
+                input.parentElement.classList.add('has-value');
+            }
+            
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+                if (this.value) {
+                    this.classList.add('has-value');
+                    this.parentElement.classList.add('has-value');
+                } else {
+                    this.classList.remove('has-value');
+                    this.parentElement.classList.remove('has-value');
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                if (this.value) {
+                    this.classList.add('has-value');
+                    this.parentElement.classList.add('has-value');
+                } else {
+                    this.classList.remove('has-value');
+                    this.parentElement.classList.remove('has-value');
+                }
+            });
+        });
+        
+        // Animate info cards
+        const infoCards = document.querySelectorAll('.info-card');
+        infoCards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add('animate-in');
+            }, index * 100);
+        });
+        
+        // Animate workshop items
+        const workshopItems = document.querySelectorAll('.workshop-item');
+        workshopItems.forEach((item, index) => {
+            setTimeout(() => {
+                item.classList.add('animate-in');
+            }, index * 150);
+        });
+        
+        // Particle animation
+        createProfileParticleAnimation();
+    });
+    
+    // Particle animation for profile page
+    function createProfileParticleAnimation() {
+        const particles = document.querySelectorAll('.particle');
+        
+        particles.forEach((particle, index) => {
+            // Random size
+            const size = Math.random() * 5 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            // Random position
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            
+            // Random animation delay
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 15 + 25) + 's';
+        });
+    }
+</script>
+
+<style>
+/* Profile Page Enhanced Styles */
+.profile-hero-section {
+    position: relative;
+    padding: 3rem 0 2rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    overflow: hidden;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.section-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.section-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.enhanced-edit-btn {
+    border-radius: var(--radius-md);
+    padding: 0.5rem 1rem;
+    transition: var(--transition-normal);
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition-normal);
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.info-card.animate-in {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.info-value {
+    font-size: 1rem;
+    color: white;
+    font-weight: 500;
+}
+
+.workshop-stats-summary {
+    display: flex;
+    gap: 1rem;
+}
+
+.stat-badge {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.workshops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.workshop-item {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    transition: var(--transition-normal);
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.workshop-item.animate-in {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.workshop-item:hover {
+    transform: translateY(-5px);
+}
+
+.workshop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.workshop-type-badge {
+    background: var(--accent-gradient);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-md);
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.status-badge.confirmed {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+}
+
+.status-badge.pending {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.workshop-content {
+    margin-bottom: 1.5rem;
+}
+
+.workshop-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.detail-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.8);
+    flex-shrink: 0;
+}
+
+.detail-content {
+    flex: 1;
+}
+
+.detail-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.detail-value {
+    color: white;
+    font-weight: 500;
+}
+
+.workshop-actions {
+    text-align: right;
+}
+
+.setup-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+}
+
+.setup-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: var(--warning-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+}
+
+.setup-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.setup-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.enhanced-update-btn {
+    background: var(--success-gradient);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+.enhanced-cancel-btn {
+    padding: 0.75rem 2rem;
+    border-radius: var(--radius-md);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.8);
+    transition: var(--transition-normal);
+}
+
+.enhanced-cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Form field styling for profile setup */
+.enhanced-input-group input,
+.enhanced-input-group select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    padding: 1rem 1rem 1rem 3rem;
+    color: white;
+    font-size: 1rem;
+    transition: var(--transition-normal);
+    width: 100%;
+}
+
+.enhanced-input-group.has-value .floating-label,
+.enhanced-input-group.focused .floating-label {
+    top: -8px;
+    left: 1rem;
+    font-size: 0.75rem;
+    color: #667eea;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 0 0.5rem;
+    border-radius: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .workshops-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}

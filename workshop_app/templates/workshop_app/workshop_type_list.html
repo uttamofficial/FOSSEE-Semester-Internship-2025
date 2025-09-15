@@ -1,0 +1,424 @@
+{% extends 'workshop_app/base.html' %}
+{% load custom_filters %}
+{% load static %}
+
+{% block title %}
+    View List of available Workshops
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5 animate-fade-in">
+        <div class="d-inline-flex align-items-center justify-content-center mb-3 floating-element" 
+             style="width: 80px; height: 80px; background: var(--success-gradient); border-radius: var(--radius-full);">
+            <i class="bi bi-mortarboard-fill fs-1 text-white"></i>
+        </div>
+        <h1 class="text-gradient mb-3" style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 700;">
+            Workshop Catalog
+        </h1>
+        <p class="text-white-50 fs-5 mb-4">
+            Discover comprehensive learning programs designed for your growth
+        </p>
+        <div class="mx-auto mb-4" style="width: 120px; height: 3px; background: var(--success-gradient); border-radius: var(--radius-full);"></div>
+        
+        {% if request.user|has_group:"instructor" %}
+            <a href="{% url 'workshop_app:add_workshop_type' %}" class="btn btn-futuristic btn-lg">
+                <i class="bi bi-plus-circle me-2"></i>Add Workshop Type
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Workshop Grid -->
+    <div class="row g-4">
+        {% for w in workshop_type %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card-futuristic h-100 animate-slide-up" data-delay="{{ forloop.counter0|add:100 }}">
+                    <!-- Workshop Header -->
+                    <div class="card-header-futuristic">
+                        <div class="workshop-number">
+                            <span class="text-gradient fw-bold">{{ forloop.counter|stringformat:"02d" }}</span>
+                        </div>
+                        <div class="workshop-badge">
+                            <i class="bi bi-calendar-check text-neon me-1"></i>
+                            <span>{{ w.duration }} Days</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Workshop Content -->
+                    <div class="card-body-futuristic">
+                        <h3 class="card-title-futuristic">{{ w.name }}</h3>
+                        
+                        <div class="workshop-meta mb-3">
+                            <div class="meta-item">
+                                <i class="bi bi-clock text-neon me-2"></i>
+                                <span class="text-white-75">Duration: {{ w.duration }} Days</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Workshop Features -->
+                        <div class="workshop-features mb-4">
+                            <div class="feature-item">
+                                <i class="bi bi-people-fill text-neon"></i>
+                                <span>Interactive</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-award-fill text-neon"></i>
+                                <span>Certified</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-laptop text-neon"></i>
+                                <span>Hands-on</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Workshop Actions -->
+                    <div class="card-footer-futuristic">
+                        <a href="{% url 'workshop_app:workshop_type_details' w.id %}" 
+                           class="btn btn-outline-futuristic w-100">
+                            <i class="bi bi-eye me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="glass-panel text-center py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-inbox text-white-50" style="font-size: 4rem;"></i>
+                    </div>
+                    <h3 class="text-white mb-3">No Workshops Available</h3>
+                    <p class="text-white-50 mb-4">Check back later for new workshop opportunities</p>
+                    {% if request.user|has_group:"instructor" %}
+                        <a href="{% url 'workshop_app:add_workshop_type' %}" class="btn btn-futuristic">
+                            <i class="bi bi-plus-circle me-2"></i>Add First Workshop
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Enhanced Pagination -->
+    {% if workshop_type.paginator.num_pages > 1 %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <nav aria-label="Workshop pagination" class="d-flex justify-content-center">
+                    <div class="pagination-futuristic">
+                        {% if workshop_type.has_previous %}
+                            <a href="?page={{ workshop_type.previous_page_number }}" 
+                               class="pagination-btn pagination-prev">
+                                <i class="bi bi-chevron-left me-1"></i>Previous
+                            </a>
+                        {% endif %}
+                        
+                        <div class="pagination-info">
+                            <span class="current-page">{{ workshop_type.number }}</span>
+                            <span class="separator">of</span>
+                            <span class="total-pages">{{ workshop_type.paginator.num_pages }}</span>
+                        </div>
+                        
+                        {% if workshop_type.has_next %}
+                            <a href="?page={{ workshop_type.next_page_number }}" 
+                               class="pagination-btn pagination-next">
+                                Next<i class="bi bi-chevron-right ms-1"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </nav>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Share Modal -->
+<div id="shareModal" class="modal-futuristic">
+    <div class="modal-backdrop" onclick="closeShareModal()"></div>
+    <div class="modal-content-futuristic">
+        <div class="modal-header-futuristic">
+            <h5 class="modal-title">
+                <i class="bi bi-share me-2 text-neon"></i>Share Workshop Details
+            </h5>
+            <button type="button" class="modal-close" onclick="closeShareModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <div class="modal-body-futuristic">
+            <p class="text-white-75 mb-4">
+                <i class="bi bi-info-circle me-2 text-neon"></i>
+                Separate multiple email addresses with commas
+            </p>
+            
+            <form action="{{ URL_ROOT }}/share_details/" method="POST">
+                {% csrf_token %}
+                <div class="form-group-futuristic">
+                    <input type="email" 
+                           class="form-control-futuristic" 
+                           name="email" 
+                           placeholder=" "
+                           multiple 
+                           required>
+                    <label class="form-label-futuristic">
+                        <i class="bi bi-envelope me-1"></i>Email Addresses
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-futuristic w-100">
+                    <i class="bi bi-send me-2"></i>Send Details
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.workshop-number {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.workshop-badge {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.workshop-meta {
+    border-left: 3px solid var(--neon-blue);
+    padding-left: 1rem;
+    margin-left: 0.5rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.workshop-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.pagination-futuristic {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    padding: 1rem 2rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pagination-btn {
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.pagination-btn:hover {
+    color: white;
+    background: var(--primary-gradient);
+    transform: translateY(-1px);
+}
+
+.pagination-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    font-weight: 600;
+}
+
+.current-page {
+    background: var(--primary-gradient);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+}
+
+.separator {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.total-pages {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.modal-futuristic {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content-futuristic {
+    position: relative;
+    max-width: 500px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow: var(--shadow-glow);
+}
+
+.modal-header-futuristic {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    margin: 0;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-body-futuristic {
+    padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .workshop-features {
+        justify-content: center;
+    }
+    
+    .pagination-futuristic {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    .pagination-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+function closeShareModal() {
+    document.getElementById('shareModal').style.display = 'none';
+}
+
+function openShareModal() {
+    document.getElementById('shareModal').style.display = 'flex';
+}
+
+// Enhanced interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Staggered animations for cards
+    const cards = document.querySelectorAll('.card-futuristic');
+    cards.forEach((card, index) => {
+        const delay = card.dataset.delay || (index * 100);
+        setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, delay);
+    });
+    
+    // Form enhancement
+    document.querySelectorAll('.form-control-futuristic').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+        
+        if (input.value) {
+            input.parentElement.classList.add('focused');
+        }
+    });
+    
+    // Close modal on ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeShareModal();
+        }
+    });
+});
+</script>
+{% endblock %}

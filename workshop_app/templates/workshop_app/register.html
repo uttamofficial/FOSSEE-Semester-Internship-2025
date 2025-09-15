@@ -1,0 +1,468 @@
+{% extends 'workshop_app/base.html' %}
+{% load custom_filters %}
+{% load static %}
+
+{% block title %}
+    Register - FOSSEE Workshops
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-8 auth-container">
+            <!-- Registration Header (minimal) -->
+            <div class="text-center mb-4">
+                <h2 class="mb-2" style="font-family: var(--font-display); font-weight: 700;">Create account</h2>
+                <p class="text-muted mb-0">It takes less than a minute</p>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="form-futuristic form-compact">
+                <form action="" method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <!-- Error Messages -->
+                    {% if form.non_field_errors %}
+                        {% for error in form.non_field_errors %}
+                            <div class="alert-futuristic alert-danger mb-4">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <strong>{{ error }}</strong>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <div class="row">
+                        <!-- Personal Information Section -->
+                        <div class="col-12 mb-2">
+                            <h5 class="mb-2" style="font-family: var(--font-display); font-weight:600; color: var(--text-primary);">
+                                <i class="bi bi-person-circle me-2" style="color: var(--primary-blue);"></i>Personal information
+                            </h5>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="text" 
+                                       class="form-control-futuristic {% if form.first_name.errors %}border-danger{% endif %}" 
+                                       id="id_first_name" 
+                                       name="first_name" 
+                                       value="{{ form.first_name.value|default:'' }}"
+                                       placeholder=" "
+                                       required>
+                                <label for="id_first_name" class="form-label-futuristic">
+                                    <i class="bi bi-person me-1"></i>First Name
+                                </label>
+                                {% if form.first_name.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.first_name.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="text" 
+                                       class="form-control-futuristic {% if form.last_name.errors %}border-danger{% endif %}" 
+                                       id="id_last_name" 
+                                       name="last_name" 
+                                       value="{{ form.last_name.value|default:'' }}"
+                                       placeholder=" "
+                                       required>
+                                <label for="id_last_name" class="form-label-futuristic">
+                                    <i class="bi bi-person me-1"></i>Last Name
+                                </label>
+                                {% if form.last_name.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.last_name.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Username -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="text" 
+                                       class="form-control-futuristic {% if form.username.errors %}border-danger{% endif %}" 
+                                       id="id_username" 
+                                       name="username" 
+                                       value="{{ form.username.value|default:'' }}"
+                                       placeholder=" "
+                                       required>
+                                <label for="id_username" class="form-label-futuristic">
+                                    <i class="bi bi-at me-1"></i>Username
+                                </label>
+                                {% if form.username.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.username.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="email" 
+                                       class="form-control-futuristic {% if form.email.errors %}border-danger{% endif %}" 
+                                       id="id_email" 
+                                       name="email" 
+                                       value="{{ form.email.value|default:'' }}"
+                                       placeholder=" "
+                                       required>
+                                <label for="id_email" class="form-label-futuristic">
+                                    <i class="bi bi-envelope me-1"></i>Email Address
+                                </label>
+                                {% if form.email.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.email.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Security Section -->
+                        <div class="col-12 mb-2 mt-2">
+                            <h5 class="mb-2" style="font-family: var(--font-display); font-weight:600; color: var(--text-primary);">
+                                <i class="bi bi-shield-lock me-2" style="color: var(--primary-blue);"></i>Security information
+                            </h5>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="password" 
+                                       class="form-control-futuristic {% if form.password1.errors %}border-danger{% endif %}" 
+                                       id="id_password1" 
+                                       name="password1" 
+                                       placeholder=" "
+                                       required>
+                                <label for="id_password1" class="form-label-futuristic">
+                                    <i class="bi bi-lock me-1"></i>Password
+                                </label>
+                                <button type="button" class="password-toggle" onclick="togglePassword('id_password1', 'toggleIcon1')">
+                                    <i class="bi bi-eye-fill" id="toggleIcon1"></i>
+                                </button>
+                                {% if form.password1.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.password1.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="password" 
+                                       class="form-control-futuristic {% if form.password2.errors %}border-danger{% endif %}" 
+                                       id="id_password2" 
+                                       name="password2" 
+                                       placeholder=" "
+                                       required>
+                                <label for="id_password2" class="form-label-futuristic">
+                                    <i class="bi bi-lock-fill me-1"></i>Confirm Password
+                                </label>
+                                <button type="button" class="password-toggle" onclick="togglePassword('id_password2', 'toggleIcon2')">
+                                    <i class="bi bi-eye-fill" id="toggleIcon2"></i>
+                                </button>
+                                {% if form.password2.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.password2.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Professional Information Section -->
+                        <div class="col-12 mb-2 mt-2">
+                            <h5 class="mb-2" style="font-family: var(--font-display); font-weight:600; color: var(--text-primary);">
+                                <i class="bi bi-building me-2" style="color: var(--primary-blue);"></i>Professional information
+                            </h5>
+                        </div>
+
+                        <!-- Institution -->
+                        <div class="col-12 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="text" 
+                                       class="form-control-futuristic {% if form.institution.errors %}border-danger{% endif %}" 
+                                       id="id_institution" 
+                                       name="institution" 
+                                       value="{{ form.institution.value|default:'' }}"
+                                       placeholder=" "
+                                       required>
+                                <label for="id_institution" class="form-label-futuristic">
+                                    <i class="bi bi-building me-1"></i>Institution/Organization
+                                </label>
+                                {% if form.institution.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.institution.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Department -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="text" 
+                                       class="form-control-futuristic {% if form.department.errors %}border-danger{% endif %}" 
+                                       id="id_department" 
+                                       name="department" 
+                                       value="{{ form.department.value|default:'' }}"
+                                       placeholder=" ">
+                                <label for="id_department" class="form-label-futuristic">
+                                    <i class="bi bi-diagram-3 me-1"></i>Department
+                                </label>
+                                {% if form.department.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.department.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="text" 
+                                       class="form-control-futuristic {% if form.location.errors %}border-danger{% endif %}" 
+                                       id="id_location" 
+                                       name="location" 
+                                       value="{{ form.location.value|default:'' }}"
+                                       placeholder=" "
+                                       required>
+                                <label for="id_location" class="form-label-futuristic">
+                                    <i class="bi bi-geo-alt me-1"></i>Location
+                                </label>
+                                {% if form.location.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.location.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Contact Information Section -->
+                        <div class="col-12 mb-2 mt-2">
+                            <h5 class="mb-2" style="font-family: var(--font-display); font-weight:600; color: var(--text-primary);">
+                                <i class="bi bi-telephone me-2" style="color: var(--primary-blue);"></i>Contact information
+                            </h5>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="tel" 
+                                       class="form-control-futuristic {% if form.phone_number.errors %}border-danger{% endif %}" 
+                                       id="id_phone_number" 
+                                       name="phone_number" 
+                                       value="{{ form.phone_number.value|default:'' }}"
+                                       placeholder=" "
+                                       required>
+                                <label for="id_phone_number" class="form-label-futuristic">
+                                    <i class="bi bi-phone me-1"></i>Phone Number
+                                </label>
+                                {% if form.phone_number.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.phone_number.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="col-md-6 mb-3">
+                            <div class="form-group-futuristic">
+                                <input type="tel" 
+                                       class="form-control-futuristic {% if form.mobile.errors %}border-danger{% endif %}" 
+                                       id="id_mobile" 
+                                       name="mobile" 
+                                       value="{{ form.mobile.value|default:'' }}"
+                                       placeholder=" ">
+                                <label for="id_mobile" class="form-label-futuristic">
+                                    <i class="bi bi-phone-vibrate me-1"></i>Mobile Number
+                                </label>
+                                {% if form.mobile.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.mobile.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- How did you hear about us -->
+                        <div class="col-12 mb-4">
+                            <div class="form-group-futuristic">
+                                <select class="form-control-futuristic {% if form.how_did_you_hear_about_us.errors %}border-danger{% endif %}" 
+                                        id="id_how_did_you_hear_about_us" 
+                                        name="how_did_you_hear_about_us">
+                                    <option value="">Select an option...</option>
+                                    {% for value, label in form.how_did_you_hear_about_us.field.choices %}
+                                        {% if value %}
+                                            <option value="{{ value }}" {% if form.how_did_you_hear_about_us.value == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                                <label for="id_how_did_you_hear_about_us" class="form-label-futuristic">
+                                    <i class="bi bi-question-circle me-1"></i>How did you hear about us?
+                                </label>
+                                {% if form.how_did_you_hear_about_us.errors %}
+                                    <div class="text-danger mt-1">
+                                        {% for error in form.how_did_you_hear_about_us.errors %}
+                                            <small><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Terms and Privacy -->
+                        <div class="col-12 mb-4">
+                            <div class="glass-panel p-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label text-muted" for="terms">
+                                        I agree to the <a href="#" class="link-primary">Terms of Service</a> and 
+                                        <a href="#" class="link-primary">Privacy Policy</a>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-futuristic w-100 py-2 mb-3">
+                                <i class="bi bi-person-plus me-2"></i>Create Account
+                            </button>
+                            <div class="text-muted">
+                                Already have an account?
+                                <a href="{% url 'workshop_app:login' %}" class="link-secondary">Sign in here</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: var(--primary-blue);
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.form-check-input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.25);
+}
+
+/* Select styling */
+select.form-control-futuristic {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px 12px;
+    padding-right: 40px;
+}
+
+select.form-control-futuristic option {
+    background: #ffffff;
+    color: var(--text-primary);
+}
+</style>
+
+<script>
+function togglePassword(fieldId, iconId) {
+    const passwordField = document.getElementById(fieldId);
+    const toggleIcon = document.getElementById(iconId);
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.className = 'bi bi-eye-slash-fill';
+    } else {
+        passwordField.type = 'password';
+        toggleIcon.className = 'bi bi-eye-fill';
+    }
+}
+
+// Enhanced form interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Float labels on focus/blur
+    document.querySelectorAll('.form-control-futuristic').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+        
+        // Check if input has value on load
+        if (input.value) {
+            input.parentElement.classList.add('focused');
+        }
+    });
+    
+    // Form validation
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const termsCheckbox = document.getElementById('terms');
+        if (!termsCheckbox.checked) {
+            e.preventDefault();
+            alert('Please accept the Terms of Service and Privacy Policy to continue.');
+            termsCheckbox.focus();
+        }
+    });
+});
+</script>
+{% endblock %}

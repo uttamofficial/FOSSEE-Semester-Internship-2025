@@ -1,0 +1,703 @@
+/*
+ * FOSSEE Admin Futuristic Theme
+ * Enhanced Django Admin Interface with Modern Design
+ * Version: 1.0
+ */
+
+/* ===== CSS CUSTOM PROPERTIES ===== */
+:root {
+    /* Color Palette - Professional Gradients */
+    --admin-primary: #2563eb;
+    --admin-primary-gradient: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    --admin-secondary: #3b82f6;
+    --admin-success: #059669;
+    --admin-warning: #d97706;
+    --admin-danger: #dc2626;
+    --admin-dark: #1f2937;
+    
+    /* Background Colors */
+    --admin-bg-primary: #f8fafc;
+    --admin-bg-secondary: #ffffff;
+    --admin-bg-glass: rgba(255, 255, 255, 0.9);
+    --admin-bg-sidebar: rgba(255, 255, 255, 0.95);
+    
+    /* Text Colors */
+    --admin-text-primary: #1f2937;
+    --admin-text-secondary: #6b7280;
+    --admin-text-muted: #9ca3af;
+    --admin-text-white: #ffffff;
+    
+    /* Glass Morphism */
+    --admin-glass-bg: rgba(255, 255, 255, 0.8);
+    --admin-glass-border: rgba(255, 255, 255, 0.9);
+    --admin-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --admin-glass-backdrop: blur(20px);
+    
+    /* Shadows */
+    --admin-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --admin-shadow-md: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --admin-shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.2);
+    
+    /* Typography */
+    --admin-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --admin-font-display: 'Space Grotesk', var(--admin-font-primary);
+    
+    /* Spacing */
+    --admin-space-xs: 0.25rem;
+    --admin-space-sm: 0.5rem;
+    --admin-space-md: 1rem;
+    --admin-space-lg: 1.5rem;
+    --admin-space-xl: 2rem;
+    
+    /* Border Radius */
+    --admin-radius-sm: 6px;
+    --admin-radius-md: 10px;
+    --admin-radius-lg: 14px;
+    --admin-radius-xl: 20px;
+    
+    /* Transitions */
+    --admin-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== GLOBAL ADMIN STYLES ===== */
+body {
+    font-family: var(--admin-font-primary) !important;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--admin-text-primary) !important;
+    line-height: 1.6 !important;
+}
+
+/* ===== HEADER STYLING ===== */
+#header {
+    background: var(--admin-bg-glass) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: var(--admin-shadow-md) !important;
+    padding: var(--admin-space-md) 0 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+}
+
+#branding {
+    margin: 0 !important;
+}
+
+#branding h1 {
+    font-family: var(--admin-font-display) !important;
+    font-weight: 700 !important;
+    font-size: 1.8rem !important;
+    background: var(--admin-primary-gradient) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin: 0 !important;
+    padding: var(--admin-space-sm) var(--admin-space-lg) !important;
+}
+
+#branding h1 a {
+    text-decoration: none !important;
+    background: var(--admin-primary-gradient) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+#user-tools {
+    background: transparent !important;
+    border: none !important;
+    padding: var(--admin-space-sm) var(--admin-space-lg) !important;
+    font-weight: 500 !important;
+}
+
+#user-tools a {
+    color: var(--admin-primary) !important;
+    text-decoration: none !important;
+    padding: var(--admin-space-sm) var(--admin-space-md) !important;
+    border-radius: var(--admin-radius-sm) !important;
+    transition: var(--admin-transition) !important;
+    font-weight: 500 !important;
+}
+
+#user-tools a:hover {
+    background: rgba(37, 99, 235, 0.1) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ===== NAVIGATION BREADCRUMBS ===== */
+.breadcrumbs {
+    background: transparent !important;
+    border: none !important;
+    padding: var(--admin-space-lg) var(--admin-space-xl) !important;
+    margin: 0 !important;
+}
+
+.breadcrumbs a {
+    color: var(--admin-primary) !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    padding: var(--admin-space-xs) var(--admin-space-sm) !important;
+    border-radius: var(--admin-radius-sm) !important;
+    transition: var(--admin-transition) !important;
+}
+
+.breadcrumbs a:hover {
+    background: rgba(37, 99, 235, 0.1) !important;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+#container {
+    min-height: calc(100vh - 100px) !important;
+}
+
+#content {
+    padding: 0 var(--admin-space-xl) var(--admin-space-xl) !important;
+    max-width: none !important;
+}
+
+#content-main {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* ===== DASHBOARD STYLING ===== */
+#content h1 {
+    font-family: var(--admin-font-display) !important;
+    font-weight: 700 !important;
+    color: var(--admin-text-primary) !important;
+    margin-bottom: var(--admin-space-lg) !important;
+    font-size: 2rem !important;
+}
+
+.dashboard #content h1 {
+    text-align: center !important;
+    background: var(--admin-primary-gradient) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: var(--admin-space-xl) !important;
+}
+
+/* Enhanced Module Styling */
+.module {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-lg) !important;
+    box-shadow: var(--admin-shadow-md) !important;
+    margin-bottom: var(--admin-space-xl) !important;
+    overflow: hidden !important;
+    transition: var(--admin-transition) !important;
+}
+
+.module:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--admin-shadow-lg) !important;
+}
+
+.module h2 {
+    background: var(--admin-primary-gradient) !important;
+    color: var(--admin-text-white) !important;
+    font-family: var(--admin-font-display) !important;
+    font-weight: 600 !important;
+    padding: var(--admin-space-lg) !important;
+    margin: 0 !important;
+    font-size: 1.2rem !important;
+    letter-spacing: 0.5px !important;
+}
+
+.module h3 {
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: var(--admin-primary) !important;
+    font-weight: 600 !important;
+    padding: var(--admin-space-md) var(--admin-space-lg) !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(37, 99, 235, 0.2) !important;
+}
+
+/* ===== APP LIST STYLING ===== */
+.app-workshop_app .addlink,
+.app-statistics_app .addlink,
+.app-teams .addlink,
+.app-cms .addlink,
+.app-auth .addlink {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-md) !important;
+    padding: var(--admin-space-md) var(--admin-space-lg) !important;
+    margin: var(--admin-space-sm) 0 !important;
+    display: block !important;
+    text-decoration: none !important;
+    color: var(--admin-primary) !important;
+    font-weight: 500 !important;
+    transition: var(--admin-transition) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.app-workshop_app .addlink:hover,
+.app-statistics_app .addlink:hover,
+.app-teams .addlink:hover,
+.app-cms .addlink:hover,
+.app-auth .addlink:hover {
+    background: rgba(37, 99, 235, 0.1) !important;
+    transform: translateX(4px) !important;
+    border-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+.app-workshop_app .changelink,
+.app-statistics_app .changelink,
+.app-teams .changelink,
+.app-cms .changelink,
+.app-auth .changelink {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-md) !important;
+    padding: var(--admin-space-md) var(--admin-space-lg) !important;
+    margin: var(--admin-space-sm) 0 !important;
+    display: block !important;
+    text-decoration: none !important;
+    color: var(--admin-text-primary) !important;
+    font-weight: 500 !important;
+    transition: var(--admin-transition) !important;
+}
+
+.app-workshop_app .changelink:hover,
+.app-statistics_app .changelink:hover,
+.app-teams .changelink:hover,
+.app-cms .changelink:hover,
+.app-auth .changelink:hover {
+    background: rgba(37, 99, 235, 0.08) !important;
+    transform: translateX(4px) !important;
+    border-color: rgba(37, 99, 235, 0.2) !important;
+}
+
+/* ===== TABLE STYLING ===== */
+.results {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-lg) !important;
+    box-shadow: var(--admin-shadow-md) !important;
+    overflow: hidden !important;
+    margin: var(--admin-space-lg) 0 !important;
+}
+
+#result_list {
+    border: none !important;
+    border-radius: var(--admin-radius-lg) !important;
+    overflow: hidden !important;
+}
+
+#result_list thead th {
+    background: var(--admin-primary-gradient) !important;
+    color: var(--admin-text-white) !important;
+    font-weight: 600 !important;
+    padding: var(--admin-space-lg) !important;
+    border: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.85rem !important;
+}
+
+#result_list tbody tr {
+    background: var(--admin-bg-secondary) !important;
+    transition: var(--admin-transition) !important;
+}
+
+#result_list tbody tr:nth-child(even) {
+    background: rgba(248, 250, 252, 0.5) !important;
+}
+
+#result_list tbody tr:hover {
+    background: rgba(37, 99, 235, 0.05) !important;
+    transform: translateX(2px) !important;
+}
+
+#result_list tbody td {
+    padding: var(--admin-space-lg) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+    vertical-align: middle !important;
+}
+
+/* ===== FORM STYLING ===== */
+.form-row {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-md) !important;
+    padding: var(--admin-space-lg) !important;
+    margin-bottom: var(--admin-space-lg) !important;
+    box-shadow: var(--admin-shadow-sm) !important;
+}
+
+.form-row label {
+    color: var(--admin-text-primary) !important;
+    font-weight: 600 !important;
+    margin-bottom: var(--admin-space-sm) !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+textarea,
+select {
+    background: var(--admin-bg-secondary) !important;
+    border: 2px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: var(--admin-radius-sm) !important;
+    padding: var(--admin-space-md) !important;
+    font-family: var(--admin-font-primary) !important;
+    font-size: 1rem !important;
+    transition: var(--admin-transition) !important;
+    color: var(--admin-text-primary) !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--admin-primary) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+    outline: none !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ===== BUTTON STYLING ===== */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input {
+    background: var(--admin-primary-gradient) !important;
+    border: none !important;
+    color: var(--admin-text-white) !important;
+    padding: var(--admin-space-md) var(--admin-space-xl) !important;
+    border-radius: var(--admin-radius-md) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    cursor: pointer !important;
+    transition: var(--admin-transition) !important;
+    font-family: var(--admin-font-primary) !important;
+    font-size: 0.9rem !important;
+    box-shadow: var(--admin-shadow-sm) !important;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--admin-shadow-md) !important;
+}
+
+.button.default,
+input[type="submit"].default {
+    background: var(--admin-primary-gradient) !important;
+}
+
+.deletelink {
+    background: linear-gradient(135deg, var(--admin-danger) 0%, #b91c1c 100%) !important;
+    color: var(--admin-text-white) !important;
+    padding: var(--admin-space-sm) var(--admin-space-md) !important;
+    border-radius: var(--admin-radius-sm) !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    transition: var(--admin-transition) !important;
+}
+
+.deletelink:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: var(--admin-shadow-sm) !important;
+}
+
+/* ===== PAGINATION STYLING ===== */
+.paginator {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-lg) !important;
+    padding: var(--admin-space-lg) !important;
+    margin: var(--admin-space-lg) 0 !important;
+    text-align: center !important;
+    box-shadow: var(--admin-shadow-sm) !important;
+}
+
+.paginator a {
+    background: var(--admin-bg-secondary) !important;
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+    color: var(--admin-primary) !important;
+    padding: var(--admin-space-sm) var(--admin-space-md) !important;
+    margin: 0 var(--admin-space-xs) !important;
+    border-radius: var(--admin-radius-sm) !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    transition: var(--admin-transition) !important;
+    display: inline-block !important;
+}
+
+.paginator a:hover {
+    background: var(--admin-primary) !important;
+    color: var(--admin-text-white) !important;
+    transform: translateY(-1px) !important;
+}
+
+.paginator .this-page {
+    background: var(--admin-primary) !important;
+    color: var(--admin-text-white) !important;
+    padding: var(--admin-space-sm) var(--admin-space-md) !important;
+    margin: 0 var(--admin-space-xs) !important;
+    border-radius: var(--admin-radius-sm) !important;
+    font-weight: 600 !important;
+}
+
+/* ===== MESSAGES AND ALERTS ===== */
+.messagelist {
+    padding: 0 !important;
+    margin: var(--admin-space-lg) 0 !important;
+}
+
+.messagelist li {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-left: 4px solid var(--admin-success) !important;
+    border-radius: var(--admin-radius-md) !important;
+    padding: var(--admin-space-lg) !important;
+    margin-bottom: var(--admin-space-md) !important;
+    color: var(--admin-text-primary) !important;
+    font-weight: 500 !important;
+    box-shadow: var(--admin-shadow-sm) !important;
+    list-style: none !important;
+}
+
+.messagelist li.error {
+    border-left-color: var(--admin-danger) !important;
+}
+
+.messagelist li.warning {
+    border-left-color: var(--admin-warning) !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    #header {
+        padding: var(--admin-space-sm) 0 !important;
+    }
+    
+    #branding h1 {
+        font-size: 1.4rem !important;
+        padding: var(--admin-space-sm) !important;
+    }
+    
+    #content {
+        padding: 0 var(--admin-space-md) var(--admin-space-md) !important;
+    }
+    
+    .breadcrumbs {
+        padding: var(--admin-space-md) !important;
+    }
+    
+    .module {
+        margin-bottom: var(--admin-space-lg) !important;
+    }
+    
+    .form-row {
+        padding: var(--admin-space-md) !important;
+    }
+    
+    #result_list thead th,
+    #result_list tbody td {
+        padding: var(--admin-space-md) !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.module,
+.form-row,
+.results {
+    animation: slideInUp 0.4s ease-out !important;
+}
+
+/* ===== CUSTOM ADMIN ENHANCEMENTS ===== */
+.object-tools {
+    background: transparent !important;
+    border: none !important;
+    padding: var(--admin-space-lg) 0 !important;
+}
+
+.object-tools li {
+    margin-left: var(--admin-space-md) !important;
+}
+
+.object-tools a {
+    background: var(--admin-primary-gradient) !important;
+    color: var(--admin-text-white) !important;
+    padding: var(--admin-space-md) var(--admin-space-lg) !important;
+    border-radius: var(--admin-radius-md) !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    transition: var(--admin-transition) !important;
+    box-shadow: var(--admin-shadow-sm) !important;
+}
+
+.object-tools a:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--admin-shadow-md) !important;
+}
+
+/* ===== SIDEBAR STYLING ===== */
+#changelist-sidebar {
+    background: var(--admin-bg-sidebar) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-lg) !important;
+    box-shadow: var(--admin-shadow-md) !important;
+    margin-left: var(--admin-space-lg) !important;
+    padding: 0 !important;
+}
+
+#changelist-sidebar h2 {
+    background: var(--admin-primary-gradient) !important;
+    color: var(--admin-text-white) !important;
+    padding: var(--admin-space-lg) !important;
+    margin: 0 !important;
+    font-weight: 600 !important;
+    border-radius: var(--admin-radius-lg) var(--admin-radius-lg) 0 0 !important;
+}
+
+#changelist-sidebar h3 {
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: var(--admin-primary) !important;
+    padding: var(--admin-space-md) var(--admin-space-lg) !important;
+    margin: 0 !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid rgba(37, 99, 235, 0.2) !important;
+}
+
+#changelist-sidebar ul {
+    padding: var(--admin-space-md) 0 !important;
+    margin: 0 !important;
+}
+
+#changelist-sidebar li {
+    list-style: none !important;
+    margin: 0 !important;
+}
+
+#changelist-sidebar a {
+    display: block !important;
+    padding: var(--admin-space-sm) var(--admin-space-lg) !important;
+    color: var(--admin-text-primary) !important;
+    text-decoration: none !important;
+    transition: var(--admin-transition) !important;
+    font-weight: 500 !important;
+}
+
+#changelist-sidebar a:hover {
+    background: rgba(37, 99, 235, 0.08) !important;
+    color: var(--admin-primary) !important;
+    transform: translateX(4px) !important;
+}
+
+/* ===== FIELDSET STYLING ===== */
+fieldset {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-lg) !important;
+    margin: var(--admin-space-lg) 0 !important;
+    padding: 0 !important;
+    box-shadow: var(--admin-shadow-sm) !important;
+}
+
+fieldset h2 {
+    background: var(--admin-primary-gradient) !important;
+    color: var(--admin-text-white) !important;
+    padding: var(--admin-space-lg) !important;
+    margin: 0 !important;
+    font-weight: 600 !important;
+    border-radius: var(--admin-radius-lg) var(--admin-radius-lg) 0 0 !important;
+}
+
+fieldset .module {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: var(--admin-space-lg) !important;
+}
+
+/* ===== INLINE FORMSET STYLING ===== */
+.inline-group {
+    background: var(--admin-glass-bg) !important;
+    backdrop-filter: var(--admin-glass-backdrop) !important;
+    border: 1px solid var(--admin-glass-border) !important;
+    border-radius: var(--admin-radius-lg) !important;
+    margin: var(--admin-space-lg) 0 !important;
+    box-shadow: var(--admin-shadow-md) !important;
+    overflow: hidden !important;
+}
+
+.inline-group .module h2 {
+    background: var(--admin-primary-gradient) !important;
+    color: var(--admin-text-white) !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
+.tabular .form-row {
+    background: var(--admin-bg-secondary) !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+}
+
+.tabular .form-row:nth-child(even) {
+    background: rgba(248, 250, 252, 0.5) !important;
+}
+
+.tabular .form-row:hover {
+    background: rgba(37, 99, 235, 0.05) !important;
+}
+
+/* ===== LOADING ANIMATION ===== */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--admin-primary);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+    margin-left: var(--admin-space-sm);
+}

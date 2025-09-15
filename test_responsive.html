@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design Test</title>
+    <style>
+        /* Import our enhanced CSS */
+        @import url('workshop_app/static/workshop_app/css/base.css');
+        @import url('workshop_app/static/workshop_app/css/enhanced-ui.css');
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background: var(--bg-primary);
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .test-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .test-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .breakpoint-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 9999;
+        }
+        
+        /* Responsive test styles */
+        @media (max-width: 576px) {
+            .breakpoint-info:after { content: " - Mobile (≤576px)"; }
+        }
+        
+        @media (min-width: 577px) and (max-width: 768px) {
+            .breakpoint-info:after { content: " - Tablet (577px-768px)"; }
+        }
+        
+        @media (min-width: 769px) and (max-width: 992px) {
+            .breakpoint-info:after { content: " - Small Desktop (769px-992px)"; }
+        }
+        
+        @media (min-width: 993px) and (max-width: 1200px) {
+            .breakpoint-info:after { content: " - Medium Desktop (993px-1200px)"; }
+        }
+        
+        @media (min-width: 1201px) {
+            .breakpoint-info:after { content: " - Large Desktop (≥1201px)"; }
+        }
+    </style>
+</head>
+<body>
+    <div class="breakpoint-info">Screen Width: <span id="width"></span>px</div>
+    
+    <div class="test-container">
+        <h1>🚀 Enhanced UI Responsive Test</h1>
+        
+        <div class="test-section">
+            <h2>✅ Design System Components</h2>
+            <div class="test-grid">
+                <div class="test-card glass-panel">
+                    <h3>Glass Panel Effect</h3>
+                    <p>Glassmorphism with backdrop blur and transparent background.</p>
+                </div>
+                
+                <div class="test-card">
+                    <h3>Gradient Backgrounds</h3>
+                    <div style="height: 50px; background: var(--primary-gradient); border-radius: 5px; margin: 10px 0;"></div>
+                    <div style="height: 50px; background: var(--success-gradient); border-radius: 5px; margin: 10px 0;"></div>
+                    <div style="height: 50px; background: var(--accent-gradient); border-radius: 5px;"></div>
+                </div>
+                
+                <div class="test-card">
+                    <h3>Interactive Elements</h3>
+                    <button class="btn btn-primary" style="margin: 5px;">Primary Button</button>
+                    <button class="btn btn-success" style="margin: 5px;">Success Button</button>
+                    <button class="btn btn-outline-secondary" style="margin: 5px;">Outline Button</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📱 Responsive Breakpoints</h2>
+            <div class="test-grid">
+                <div class="test-card">
+                    <h4>Mobile (≤576px)</h4>
+                    <ul>
+                        <li>Single column layout</li>
+                        <li>Stacked navigation</li>
+                        <li>Full-width cards</li>
+                        <li>Touch-friendly buttons</li>
+                    </ul>
+                </div>
+                
+                <div class="test-card">
+                    <h4>Tablet (577px-768px)</h4>
+                    <ul>
+                        <li>Two-column grids</li>
+                        <li>Condensed navigation</li>
+                        <li>Optimized spacing</li>
+                        <li>Medium-sized interactions</li>
+                    </ul>
+                </div>
+                
+                <div class="test-card">
+                    <h4>Desktop (≥769px)</h4>
+                    <ul>
+                        <li>Multi-column layouts</li>
+                        <li>Full navigation</li>
+                        <li>Hover effects</li>
+                        <li>Advanced animations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🎨 Enhanced Features</h2>
+            <div class="test-grid">
+                <div class="test-card floating-element">
+                    <h4>Floating Animation</h4>
+                    <p>This card has the floating-element class applied.</p>
+                </div>
+                
+                <div class="test-card" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));">
+                    <h4 class="text-gradient">Gradient Text</h4>
+                    <p>Futuristic gradient text effects with smooth transitions.</p>
+                </div>
+                
+                <div class="test-card">
+                    <h4>Status Indicators</h4>
+                    <div>
+                        <span class="status-indicator success" style="margin-right: 10px;">●</span> Success
+                    </div>
+                    <div>
+                        <span class="status-indicator warning" style="margin-right: 10px;">●</span> Warning
+                    </div>
+                    <div>
+                        <span class="status-indicator danger" style="margin-right: 10px;">●</span> Danger
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>✨ Performance Indicators</h2>
+            <div class="test-grid">
+                <div class="test-card">
+                    <h4>✅ CSS Features</h4>
+                    <ul>
+                        <li>CSS Custom Properties</li>
+                        <li>Flexbox & Grid Layouts</li>
+                        <li>Smooth Transitions</li>
+                        <li>Backdrop Filters</li>
+                        <li>Modern Animations</li>
+                    </ul>
+                </div>
+                
+                <div class="test-card">
+                    <h4>📊 Compatibility</h4>
+                    <ul>
+                        <li>Chrome 91+</li>
+                        <li>Firefox 90+</li>
+                        <li>Safari 14+</li>
+                        <li>Edge 91+</li>
+                        <li>Mobile Browsers</li>
+                    </ul>
+                </div>
+                
+                <div class="test-card">
+                    <h4>⚡ Performance</h4>
+                    <ul>
+                        <li>Hardware Acceleration</li>
+                        <li>Optimized Animations</li>
+                        <li>Minimal Re-renders</li>
+                        <li>Progressive Enhancement</li>
+                        <li>Accessibility Ready</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Display current screen width
+        function updateWidth() {
+            document.getElementById('width').textContent = window.innerWidth;
+        }
+        
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+        
+        // Test animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all test cards
+        document.querySelectorAll('.test-card').forEach(card => {
+            card.style.transform = 'translateY(20px)';
+            card.style.opacity = '0.7';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+        
+        console.log('🚀 Enhanced UI Test Page Loaded');
+        console.log('✅ Responsive design system active');
+        console.log('🎨 Modern animations enabled');
+        console.log('📱 Mobile-first approach implemented');
+    </script>
+</body>
+</html>
