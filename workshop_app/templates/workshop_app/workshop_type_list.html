@@ -17,7 +17,7 @@
         <h1 class="text-gradient mb-3" style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 700;">
             Workshop Catalog
         </h1>
-        <p class="text-white-50 fs-5 mb-4">
+        <p class="text-muted fs-5 mb-4">
             Discover comprehensive learning programs designed for your growth
         </p>
         <div class="mx-auto mb-4" style="width: 120px; height: 3px; background: var(--success-gradient); border-radius: var(--radius-full);"></div>
@@ -52,7 +52,7 @@
                         <div class="workshop-meta mb-3">
                             <div class="meta-item">
                                 <i class="bi bi-clock text-neon me-2"></i>
-                                <span class="text-white-75">Duration: {{ w.duration }} Days</span>
+                                <span class="text-muted">Duration: {{ w.duration }} Days</span>
                             </div>
                         </div>
                         
@@ -86,10 +86,10 @@
             <div class="col-12">
                 <div class="glass-panel text-center py-5">
                     <div class="mb-4">
-                        <i class="bi bi-inbox text-white-50" style="font-size: 4rem;"></i>
+                        <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
                     </div>
-                    <h3 class="text-white mb-3">No Workshops Available</h3>
-                    <p class="text-white-50 mb-4">Check back later for new workshop opportunities</p>
+                    <h3 class="text-dark mb-3">No Workshops Available</h3>
+                    <p class="text-muted mb-4">Check back later for new workshop opportunities</p>
                     {% if request.user|has_group:"instructor" %}
                         <a href="{% url 'workshop_app:add_workshop_type' %}" class="btn btn-futuristic">
                             <i class="bi bi-plus-circle me-2"></i>Add First Workshop
@@ -250,26 +250,28 @@
 .pagination-btn {
     display: flex;
     align-items: center;
-    color: rgba(255, 255, 255, 0.8);
+    color: #ffffff !important;
     text-decoration: none;
     padding: 0.5rem 1rem;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--primary-gradient);
+    border: 1px solid var(--color-primary-500);
     transition: all 0.3s ease;
+    font-weight: 600;
 }
 
 .pagination-btn:hover {
-    color: white;
-    background: var(--primary-gradient);
+    color: #ffffff !important;
+    background: var(--secondary-gradient);
     transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
 }
 
 .pagination-info {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: white;
+    color: var(--color-text-primary);
     font-weight: 600;
 }
 

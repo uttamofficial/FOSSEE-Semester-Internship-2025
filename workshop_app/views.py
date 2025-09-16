@@ -72,8 +72,10 @@ def index(request):
 def user_login(request):
     """User Login"""
     user = request.user
+    next_url = request.GET.get('next') or request.POST.get('next')
+    
     if user.is_superuser:
-        return redirect('/admin')
+        return redirect(next_url or '/admin')
     if user.is_authenticated:
         return redirect(get_landing_page(user))
 
@@ -85,12 +87,13 @@ def user_login(request):
             # Check if user is superuser - bypass email verification
             if user.is_superuser:
                 login(request, user)
-                return redirect('/admin')
+                return redirect(next_url or '/admin')
             
             # Check if user has a profile
             if hasattr(user, 'profile'):
                 if user.profile.is_email_verified:
                     login(request, user)
+                    # Always redirect non-superusers to their landing page, ignore next_url
                     return redirect(get_landing_page(user))
                 else:
                     return render(request, 'workshop_app/activation.html')

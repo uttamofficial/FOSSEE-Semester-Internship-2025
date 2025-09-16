@@ -172,3 +172,18 @@ LOGIN_REDIRECT_URL = '/workshop/login'
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_SAVE_EVERY_REQUEST = True
 SESSION_COOKIE_AGE = 3600
+
+# Enhanced session security and error handling
+SESSION_COOKIE_SECURE = False  # Set to True in production with HTTPS
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+
+# Use session-backed message storage to avoid decoding client-side cookies
+MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
+
+# Bump cookie names to invalidate any previously corrupted cookies in browsers
+SESSION_COOKIE_NAME = 'wsb_sessionid_v2'  # Changed to v2 to force new sessions
+CSRF_COOKIE_NAME = 'wsb_csrftoken_v2'
+
+# Silence primary key default warnings by keeping legacy AutoField
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'

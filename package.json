@@ -1,0 +1,16 @@
+{
+  "name": "workshop-portal-css-pipeline",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "postcss workshop_app/static/workshop_app/css/main.css -o workshop_app/static/workshop_app/css/main.min.css",
+    "watch:css": "postcss workshop_app/static/workshop_app/css/main.css -o workshop_app/static/workshop_app/css/main.min.css --watch"
+  },
+  "devDependencies": {
+    "postcss-cli": "^10.1.0",
+    "autoprefixer": "^10.4.20",
+    "cssnano": "^6.1.2",
+    "postcss": "^8.4.47",
+    "postcss-import": "^16.1.0"
+  }
+}

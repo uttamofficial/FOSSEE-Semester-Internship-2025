@@ -30,10 +30,8 @@
     <link rel="stylesheet" href="{% static 'workshop_app/css/toastr.min.css' %}">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap" rel="stylesheet">
     
-    <!-- Futuristic Framework -->
-    <link rel="stylesheet" href="{% static 'workshop_app/css/futuristic-framework.css' %}" type="text/css"/>
-    <link rel="stylesheet" href="{% static 'workshop_app/css/base.css' %}" type="text/css"/>
-    <link rel="stylesheet" href="{% static 'workshop_app/css/enhanced-ui.css' %}" type="text/css"/>
+    <!-- Consolidated App Styles -->
+    <link rel="stylesheet" href="{% static 'workshop_app/css/main.min.css' %}" type="text/css"/>
     <link rel="stylesheet" href="{% static 'workshop_app/css/font-awesome.css' %}" type="text/css"/>
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
     
@@ -167,12 +165,6 @@
                 <!-- Main Navigation Links -->
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0" role="menubar">
                     <li class="nav-item" role="none">
-                        <a class="nav-link nav-link-futuristic" href="/" role="menuitem" aria-label="Go to home page">
-                            <i class="bi bi-house me-2" aria-hidden="true"></i>
-                            <span>Home</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" role="none">
                         <a class="nav-link nav-link-futuristic" href="{% url 'statistics_app:public' %}" role="menuitem" aria-label="View workshop statistics">
                             <i class="bi bi-graph-up me-2" aria-hidden="true"></i>
                             <span>Statistics</span>
@@ -220,10 +212,9 @@
                     <li class="nav-item dropdown" role="none">
                         <a class="nav-link dropdown-toggle nav-link-futuristic user-menu" href="#" id="navbarDropdown" role="button"
                            data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="User account menu">
-                            <span class="material-icons me-2 user-icon" aria-hidden="true">account_circle</span>
+                            <i class="bi bi-person-circle me-2" aria-hidden="true"></i>
                             <span class="user-name d-none d-md-inline">{{user.get_full_name|title|truncatechars:12}}</span>
                             <span class="user-name d-md-none">{{user.first_name|truncatechars:8}}</span>
-                            <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end glass-panel" aria-labelledby="navbarDropdown" role="menu">
                             <li role="none">
@@ -337,57 +328,71 @@
     {% endblock %}
 </main>
 
-<!-- Enhanced Footer -->
-<footer class="footer mt-auto">
+<!-- Modern Footer -->
+<footer class="footer-modern mt-auto">
     {% block footer %}
        <div class="container-fluid px-3 px-lg-4">
            <!-- Main Footer Content -->
-           <div class="row align-items-center mb-4">
-               <div class="col-12 col-md-6 text-center text-md-start mb-3 mb-md-0">
-                   <p class="footer-text mb-0">
-                       <i class="bi bi-code-slash"></i>
-                       Developed by <span class="footer-company">FOSSEE</span>
-                       <span class="d-none d-sm-inline"> group, IIT Bombay</span>
-                   </p>
-               </div>
-               <div class="col-12 col-md-6">
-                   <div class="footer-social text-center text-md-end">
-                       <a href="https://github.com/FOSSEE" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
-                           <i class="bi bi-github"></i>
-                       </a>
-                       <a href="https://www.linkedin.com/company/fossee" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
-                           <i class="bi bi-linkedin"></i>
-                       </a>
-                       <a href="https://twitter.com/FOSSEEproject" class="social-link" aria-label="Twitter" target="_blank" rel="noopener">
-                           <i class="bi bi-twitter"></i>
-                       </a>
-                       <a href="https://www.youtube.com/c/FOSSEEIITB" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
-                           <i class="bi bi-youtube"></i>
-                       </a>
-                   </div>
-               </div>
-           </div>
-           
-           <!-- Footer Divider -->
-           <div class="footer-divider"></div>
-           
-           <!-- Links and Copyright -->
-           <div class="row">
-               <div class="col-12">
-                   <div class="footer-links">
-                       <a href="{% url 'workshop_app:index' %}" class="footer-link">Home</a>
-                       <a href="{% url 'workshop_app:workshop_type_list' %}" class="footer-link">Workshops</a>
-                       <a href="#" class="footer-link">Privacy Policy</a>
-                       <a href="#" class="footer-link">Terms of Service</a>
-                       <a href="#" class="footer-link">Contact Support</a>
+           <div class="footer-content">
+               <div class="footer-main">
+                   <div class="footer-brand">
+                       <h5 class="footer-brand-title">
+                           <i class="bi bi-cpu me-2"></i>
+                           FOSSEE Workshops
+                       </h5>
+                       <p class="footer-description">
+                           Empowering education through open source technology and innovative learning experiences.
+                       </p>
+                       <div class="footer-social">
+                           <a href="https://github.com/FOSSEE" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener">
+                               <i class="bi bi-github"></i>
+                           </a>
+                           <a href="https://www.linkedin.com/company/fossee" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+                               <i class="bi bi-linkedin"></i>
+                           </a>
+                           <a href="https://twitter.com/FOSSEEproject" class="social-icon" aria-label="Twitter" target="_blank" rel="noopener">
+                               <i class="bi bi-twitter"></i>
+                           </a>
+                           <a href="https://www.youtube.com/c/FOSSEEIITB" class="social-icon" aria-label="YouTube" target="_blank" rel="noopener">
+                               <i class="bi bi-youtube"></i>
+                           </a>
+                       </div>
                    </div>
                    
-                   <p class="copyright-text">
-                       © {{ current_year|default:"2024" }} FOSSEE Workshops Platform. 
-                       <span class="d-none d-sm-inline">All rights reserved.</span>
-                       <br class="d-sm-none">
-                       <small class="text-muted">Empowering education through open source technology.</small>
-                   </p>
+                   <div class="footer-links-section">
+                       <h6 class="footer-section-title">Quick Links</h6>
+                       <div class="footer-nav">
+                           <a href="{% url 'workshop_app:index' %}" class="footer-nav-link">Home</a>
+                           <a href="{% url 'workshop_app:workshop_type_list' %}" class="footer-nav-link">Workshops</a>
+                           <a href="{% url 'statistics_app:public' %}" class="footer-nav-link">Statistics</a>
+                           <a href="#" class="footer-nav-link">Support</a>
+                       </div>
+                   </div>
+                   
+                   <div class="footer-contact">
+                       <h6 class="footer-section-title">Connect</h6>
+                       <div class="footer-contact-info">
+                           <p class="contact-item">
+                               <i class="bi bi-geo-alt me-2"></i>
+                               IIT Bombay, Mumbai
+                           </p>
+                           <p class="contact-item">
+                               <i class="bi bi-envelope me-2"></i>
+                               contact@fossee.in
+                           </p>
+                       </div>
+                   </div>
+               </div>
+               
+               <!-- Footer Bottom -->
+               <div class="footer-bottom">
+                   <div class="footer-copyright">
+                       <span>© {{ current_year|default:"2024" }} FOSSEE. All rights reserved.</span>
+                   </div>
+                   <div class="footer-legal">
+                       <a href="#" class="legal-link">Privacy Policy</a>
+                       <a href="#" class="legal-link">Terms of Service</a>
+                   </div>
                </div>
            </div>
        </div>

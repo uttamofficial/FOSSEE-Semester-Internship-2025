@@ -4,9 +4,37 @@
 {% block title %}{{ title }} | FOSSEE Workshop Admin{% endblock %}
 
 {% block branding %}
-<h1 id="site-name">
-    <a href="{% url 'admin:index' %}">FOSSEE Workshop Admin</a>
-</h1>
+<div class="admin-navbar-brand">
+    <a href="{% url 'admin:index' %}" class="admin-brand-link">
+        <div class="admin-brand-icon">
+            <i class="admin-icon">⚡</i>
+        </div>
+        <div class="admin-brand-text">
+            <span class="admin-brand-title">FOSSEE Workshop Admin</span>
+            <span class="admin-brand-subtitle">Management Dashboard</span>
+        </div>
+    </a>
+</div>
+{% endblock %}
+
+{% block usertools %}
+<div id="user-tools">
+    {% block welcome-msg %}
+        <strong>WELCOME, {{ user.first_name|default:user.username|upper }}</strong>
+    {% endblock %}
+    {% block userlinks %}
+        {% if site_url %}
+            <a href="{{ site_url }}">VIEW SITE</a>
+        {% endif %}
+        {% if user.is_active and user.is_staff %}
+            <a href="{% url 'admin:password_change' %}">CHANGE PASSWORD</a>
+        {% endif %}
+        <form method="post" action="{% url 'admin:logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn-form">LOG OUT</button>
+        </form>
+    {% endblock %}
+</div>
 {% endblock %}
 
 {% block extrahead %}{{ block.super }}
@@ -63,6 +91,77 @@
         document.addEventListener('DOMContentLoaded', function() {
             // Add page transition class
             document.body.classList.add('page-transition');
+            
+            // Function to remove theme toggle buttons and skip links
+            function removeUnwantedElements() {
+                const themeToggleSelectors = [
+                    '#theme-toggle',
+                    '.theme-toggle',
+                    '.theme-toggle-button',
+                    'button[data-theme]',
+                    '.dark-mode-toggle',
+                    '.light-mode-toggle',
+                    '.admin-theme-toggle',
+                    '[class*="theme-toggle"]',
+                    '[id*="theme-toggle"]',
+                    'button[title*="theme"]',
+                    'button[title*="Theme"]',
+                    'button[aria-label*="theme"]',
+                    'button[aria-label*="Theme"]',
+                    '.theme-switcher',
+                    '.mode-toggle',
+                    '#header .toggle-theme',
+                    '#header button[class*="toggle"]',
+                    '#header .btn-toggle',
+                    '#user-tools button[class*="theme"]',
+                    '#user-tools button[class*="toggle"]',
+                    '#user-tools .theme-toggle',
+                    '#user-tools [data-theme]',
+                    '#user-tools .toggle-btn'
+                ];
+                
+                const skipLinkSelectors = [
+                    '.skip-to-content',
+                    '.skip-main',
+                    '.skip-to-main',
+                    'a[href="#main"]',
+                    'a[href="#content"]',
+                    '.skip-link',
+                    '.screen-reader-shortcut',
+                    '[class*="skip-to"]',
+                    '[class*="skip-main"]',
+                    '.assistive-text',
+                    'a[href*="skip"]',
+                    '.sr-only',
+                    '.visually-hidden'
+                ];
+                
+                [...themeToggleSelectors, ...skipLinkSelectors].forEach(selector => {
+                    const elements = document.querySelectorAll(selector);
+                    elements.forEach(element => {
+                        element.style.display = 'none';
+                        element.style.visibility = 'hidden';
+                        element.remove();
+                    });
+                });
+            }
+            
+            // Remove unwanted elements immediately
+            removeUnwantedElements();
+            
+            // Set up observer to remove any dynamically added unwanted elements
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+                        setTimeout(removeUnwantedElements, 100);
+                    }
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
             
             // Enhanced form interactions
             const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="password"], textarea, select');
@@ -174,6 +273,10 @@
                     }
                 }
             });
+            
+            // Remove unwanted elements after all other scripts have loaded
+            setTimeout(removeUnwantedElements, 500);
+            setTimeout(removeUnwantedElements, 1000);
         });
         
         // Add ripple animation keyframes
@@ -187,5 +290,50 @@
             }
         `;
         document.head.appendChild(style);
+        
+        // Add enhanced footer dynamically
+        function addEnhancedFooter() {
+            // Check if footer already exists
+            if (document.querySelector('.enhanced-admin-footer')) {
+                return;
+            }
+            
+            const footer = document.createElement('footer');
+            footer.className = 'enhanced-admin-footer footer';
+            footer.innerHTML = `
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-logo">FOSSEE Workshop Portal</div>
+                        <p>Empowering education through technology and innovation. Manage workshops, users, and content with our modern admin interface.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <div class="footer-links">
+                            <a href="/admin/">Dashboard</a>
+                            <a href="/workshop/">Workshops</a>
+                            <a href="/statistics/">Statistics</a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h3>System Info</h3>
+                        <p>Django 5.2+</p>
+                        <p>Admin Interface v2.0</p>
+                        <p>Last Updated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; ${new Date().getFullYear()} FOSSEE Workshop Portal. Built with ❤️ for education.</p>
+                </div>
+            `;
+            
+            // Add footer to the page
+            document.body.appendChild(footer);
+        }
+        
+        // Add footer when page loads
+        addEnhancedFooter();
+        
+        // Also add footer after any dynamic content loads
+        setTimeout(addEnhancedFooter, 1000);
     </script>
 {% endblock %}

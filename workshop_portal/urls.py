@@ -19,8 +19,12 @@ from django.contrib import admin
 from workshop_portal import views
 from django.conf import settings
 
+# Configure admin site to use custom login
+admin.site.login_url = '/workshop/login/'
+admin.site.login_template = None  # Use the custom login page
 
 urlpatterns = [
+    path('admin/login/', views.admin_login_redirect, name='admin_login_redirect'),
     path('admin/', admin.site.urls),
     path('', views.index),
     path('workshop/', include('workshop_app.urls')),

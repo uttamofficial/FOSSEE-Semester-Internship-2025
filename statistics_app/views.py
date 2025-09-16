@@ -107,10 +107,49 @@ def workshop_public_stats(request):
 def team_stats(request, team_id=None):
     user = request.user
     teams = Team.objects.all()
+    
+    # Debug: Check teams
+    print(f"Total teams count: {teams.count()}")
+    
+    # Check if any teams exist
+    if not teams.exists():
+        messages.add_message(
+            request, messages.INFO, "No teams have been created yet. Please create a team first."
+        )
+        return redirect(reverse("workshop_app:index"))
+    
+    # Get the specific team
     if team_id:
-        team = teams.get(id=team_id)
+        try:
+            team = teams.get(id=team_id)
+            print(f"Found team by ID {team_id}: {team}")
+        except Team.DoesNotExist:
+            messages.add_message(
+                request, messages.ERROR, "Team not found."
+            )
+            return redirect(reverse("workshop_app:index"))
     else:
         team = teams.first()
+        print(f"Using first team: {team}")
+    
+    # Additional safety check
+    if not team:
+        messages.add_message(
+            request, messages.ERROR, "No team available."
+        )
+        return redirect(reverse("workshop_app:index"))
+    
+    # Debug: Check user membership
+    print(f"Checking if user {user.username} (ID: {user.id}) is in team {team.id}")
+    user_profile = getattr(user, 'profile', None)
+    if user_profile:
+        print(f"User profile exists: {user_profile}")
+        is_member = team.members.filter(user_id=user.id).exists()
+        print(f"Is member: {is_member}")
+    else:
+        print("User has no profile")
+    
+    # Check if user is a member of the team
     if not team.members.filter(user_id=user.id).exists():
         messages.add_message(
             request, messages.INFO, "You are not added to the team"

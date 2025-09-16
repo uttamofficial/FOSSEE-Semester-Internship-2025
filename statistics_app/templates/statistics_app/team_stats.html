@@ -1,11 +1,10 @@
 {% extends 'workshop_app/base.html' %}
 
 {% block title %}
- Workshop  Statistics
+Workshop Statistics
 {% endblock %}
 
 {% block content %}
-
 <div class="container-fluid">
     <div class="row">
         <div class="col-md-2">
@@ -13,7 +12,7 @@
                 {% for team in all_teams %}
                     <li class="nav-item">
                         <a href="{% url 'statistics_app:team' team.id %}" class="nav-link list-group-item">
-                            Team {{forloop.counter}}
+                            Team {{ forloop.counter }}
                         </a>
                     </li>
                 {% endfor %}
@@ -21,28 +20,93 @@
         </div>
         <div class="col-md-8">
             <br>
-            <canvas id="myChart"></canvas>
+            <canvas id="myChart" style="max-height: 400px;"></canvas>
         </div>
     </div>
 </div>
-<script>
-    var ctx = document.getElementById('myChart').getContext('2d');
-    var chart = new Chart(ctx, {
-        // The type of chart we want to create
-        type: 'bar',
 
-        // The data for our dataset
-        data: {
-            labels: {{team_labels|safe}},
-            datasets: [{
-                data: {{ws_count|safe}},
-                label: "Team Members Workshops",
-                backgroundColor: 'rgb(255, 99, 132)',
-                borderColor: 'rgb(255, 99, 132)',
-            }]
-        },
-        // Configuration options go here
-        options: {}
+<!-- Include Chart.js library (version 4.4.0 for stability) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // Ensure the DOM is fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the canvas element
+        const canvas = document.getElementById('myChart');
+        if (!canvas) {
+            console.error('Canvas element with ID "myChart" not found.');
+            return;
+        }
+
+        // Get the 2D context
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+            console.error('Failed to get 2D context for canvas.');
+            return;
+        }
+
+        // Parse data safely
+        let labels = [];
+        let data = [];
+        try {
+            labels = JSON.parse('{{ team_labels|safe|escapejs }}') || [];
+            data = JSON.parse('{{ ws_count|safe|escapejs }}') || [];
+            if (!Array.isArray(labels) || !Array.isArray(data)) {
+                throw new Error('Invalid data format: labels and data must be arrays.');
+            }
+            if (labels.length !== data.length) {
+                throw new Error('Labels and data arrays must have the same length.');
+            }
+        } catch (error) {
+            console.error('Error parsing chart data:', error);
+            return;
+        }
+
+        // Initialize the chart
+        try {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Team Members Workshops',
+                        data: data,
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)', // Slightly transparent for better visuals
+                        borderColor: 'rgb(255, 99, 132)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Allow canvas to resize freely
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Workshops'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Teams'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            enabled: true
+                        }
+                    }
+                }
+            });
+        } catch (error) {
+            console.error('Error initializing Chart.js:', error);
+        }
     });
 </script>
 {% endblock %}

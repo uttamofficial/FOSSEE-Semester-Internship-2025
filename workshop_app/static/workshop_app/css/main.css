@@ -1,0 +1,11 @@
+/* main.css - imports layered modules in order */
+@layer tokens, base, components, utilities, overrides;
+@import "./design-tokens.css" layer(tokens);
+@import "./base-reset.css" layer(base);
+@import "./components.css" layer(components);
+@import "./utilities.css" layer(utilities);
+
+/* Optional: place tiny overrides here under a dedicated layer */
+@layer overrides {
+  /* Preserve existing class names used in templates, if any micro-tweaks are needed */
+}
